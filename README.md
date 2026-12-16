@@ -2,6 +2,8 @@
 
 A telescopic cascode op amp with common-mode feedback, plus three current mirrors and three common-source amplifiers. Designed in the open SKY130 (130 nm) process with Cadence Virtuoso and Spectre.
 
+![Op amp schematic](images/opamp_schematic.png)
+
 ## Op amp results
 
 Schematic-level simulation, 2.5 V supply, 1 pF on each output.
@@ -9,10 +11,12 @@ Schematic-level simulation, 2.5 V supply, 1 pF on each output.
 | Quantity | Result | Target | How it was found |
 | --- | --- | --- | --- |
 | DC gain | 72.6 dB | 70 to 80 dB | AC simulation |
-| DC gain, hand check | 73.0 dB | 70 to 80 dB | Gm and output resistance |
+| DC gain, hand check | 73.0 dB | 70 to 80 dB | Gm x (RN \|\| RP) |
 | Tail current | 552.7 uA | - | DC simulation |
 | Slew rate | 0.55 V/ns | 0.5 V/ns | Calculated from tail current |
 | Differential swing | About 2.6 V peak to peak | 2 V | Headroom estimate |
+
+![Gain and phase against frequency](images/gain_and_phase.png)
 
 ## What I fixed
 
@@ -35,6 +39,8 @@ Results for the 1x output at a 10 uA reference.
 | High-swing cascode | 195.6 Mohm | 99.56% | 0.508 V |
 
 The high-swing mirror needs about 1.1 V at its output to stay above 99% accuracy.
+
+![Accuracy of the high-swing cascode mirror against output voltage](images/mirror_accuracy.png)
 
 ## Common-source amplifiers
 
